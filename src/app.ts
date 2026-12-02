@@ -4,16 +4,21 @@ import {
   errorHandler,
   notFoundHandler,
 } from "./middleware/error.middleware.js";
+import { authRouter } from "./modules/auth/auth.route.js";
+import { bookingRouter } from "./modules/booking/booking.route.js";
+import { eventRouter } from "./modules/event/event.route.js";
 
-export const createApp = (): Application => {
-  const app = express();
+const app: Application = express();
 
-  app.disable("x-powered-by");
-  app.use(express.json());
-  app.use(express.urlencoded({ extended: true }));
+app.disable("x-powered-by");
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-  app.use(notFoundHandler);
-  app.use(errorHandler);
+app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/events", eventRouter);
+app.use("/api/v1/bookings", bookingRouter);
 
-  return app;
-};
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+export default app;
