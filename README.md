@@ -4,21 +4,13 @@ EventHive is an Event & Ticket Booking Platform backend for Assignment 2. It pro
 
 The API is built with **Node.js, TypeScript, Express 5, PostgreSQL, native `pg`, bcrypt, JSON Web Tokens, and Zod**. It uses raw parameterized SQL and does not use an ORM.
 
-## Tech Stack
+## Live Deployment
 
-| Technology | Purpose |
-|---|---|
-| Node.js | JavaScript/TypeScript runtime |
-| TypeScript | Strictly typed backend development |
-| Express 5 | HTTP server and routing |
-| PostgreSQL | Relational database |
-| `pg` | Native PostgreSQL driver and connection pool |
-| Raw SQL | Parameterized database queries |
-| bcrypt | Password hashing |
-| jsonwebtoken | JWT generation and verification |
-| Zod | Request body validation |
+- **Live Backend URL:** https://eventhive-api-4bvo.onrender.com
+- **Live API Base URL:** https://eventhive-api-4bvo.onrender.com/api/v1
+- **GitHub Repository:** https://github.com/Mushfiq-Azam/B8A2
 
-## Features
+## Key Features
 
 - User registration and login with bcrypt password hashing
 - JWT authentication using `{ id, role }` payloads
@@ -32,70 +24,57 @@ The API is built with **Node.js, TypeScript, Express 5, PostgreSQL, native `pg`,
 - Centralized validation and error handling
 - Automated end-to-end API tests against PostgreSQL
 
-## Architecture
+## Technology Stack
 
-```text
-HTTP Request
-    ↓
-Route
-    ↓
-Middleware (authentication, authorization, validation)
-    ↓
-Controller
-    ↓
-Service
-    ↓
-PostgreSQL via pg
-```
-
-```text
-B8A2/
-├── database/
-│   └── schema.sql
-├── src/
-│   ├── app.ts
-│   ├── server.ts
-│   ├── config/
-│   │   ├── db.ts
-│   │   └── env.ts
-│   ├── middleware/
-│   │   ├── auth.middleware.ts
-│   │   ├── authorize.middleware.ts
-│   │   ├── error.middleware.ts
-│   │   └── validate.middleware.ts
-│   ├── modules/
-│   │   ├── auth/
-│   │   ├── event/
-│   │   └── booking/
-│   ├── types/
-│   │   └── express.d.ts
-│   └── utils/
-│       ├── AppError.ts
-│       └── response.ts
-├── tests/
-│   └── api.test.ts
-├── .env.example
-├── package.json
-├── render.yaml
-└── tsconfig.json
-```
+| Technology | Purpose |
+|---|---|
+| Node.js | JavaScript/TypeScript runtime |
+| TypeScript | Strictly typed backend development |
+| Express 5 | HTTP server and routing |
+| PostgreSQL | Relational database |
+| `pg` | Native PostgreSQL driver and connection pool |
+| Raw SQL | Parameterized database queries |
+| bcrypt | Password hashing |
+| jsonwebtoken | JWT generation and verification |
+| Zod | Request body validation |
 
 ## Prerequisites
 
 - Node.js 20 or newer
 - npm
-- PostgreSQL 14 or newer
-- A PostgreSQL database named `eventhive` for local development
+- PostgreSQL 14 or newer, or a Neon PostgreSQL database
+- Git
 
-## Environment Variables
+## Installation and Local Setup
 
-Create `.env` from `.env.example`:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Mushfiq-Azam/B8A2.git
+cd B8A2
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Create the environment file
+
+```bash
+cp .env.example .env
+```
+
+PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Configure the values:
+### 4. Configure environment variables
+
+Update `.env` with your local or Neon PostgreSQL connection string and a secure JWT secret.
 
 ```env
 NODE_ENV=development
@@ -105,50 +84,48 @@ JWT_SECRET=replace_with_a_long_random_secret
 JWT_EXPIRES_IN=7d
 ```
 
-Never commit `.env`. It is already excluded by `.gitignore`.
+Never commit `.env`. It is excluded by `.gitignore`.
 
-## Local Setup
+## `.env.example`
 
-### 1. Install dependencies
-
-```bash
-npm install
+```env
+NODE_ENV=development
+PORT=5000
+DATABASE_URL=postgresql://username:password@localhost:5432/eventhive
+JWT_SECRET=replace_with_a_long_random_secret
+JWT_EXPIRES_IN=7d
 ```
 
-### 2. Create the local database
+## PostgreSQL / Neon Database Setup
 
-Using `psql` on your PATH:
+### Local PostgreSQL
+
+Create the database:
 
 ```bash
 createdb -h localhost -U postgres eventhive
 ```
 
-If the database already exists, skip `createdb`.
-
-On Windows, PostgreSQL may not be on your PATH. Use the installed binaries explicitly:
+If `psql` is not on your PATH on Windows, use the installed binaries explicitly:
 
 ```powershell
 & 'C:\Program Files\PostgreSQL\18\bin\createdb.exe' -h localhost -U postgres eventhive
 ```
 
-You will be prompted for the PostgreSQL password.
-
-### 3. Apply the schema
+Apply the schema:
 
 ```bash
 psql -h localhost -U postgres -d eventhive -v ON_ERROR_STOP=1 -f database/schema.sql
 ```
 
-Windows PowerShell equivalent:
+Windows PowerShell:
 
 ```powershell
 $env:PGPASSWORD = 'YOUR_POSTGRES_PASSWORD'
 & 'C:\Program Files\PostgreSQL\18\bin\psql.exe' -h localhost -U postgres -d eventhive -v ON_ERROR_STOP=1 -f 'database/schema.sql'
 ```
 
-The schema is safe to re-run. It creates the `users`, `events`, and `bookings` tables, constraints, indexes, `updated_at` triggers, and confirmed-booking deletion protection.
-
-### 4. Verify the database
+Verify the schema:
 
 ```bash
 psql -h localhost -U postgres -d eventhive -c "\dt"
@@ -165,28 +142,29 @@ public | events
 public | users
 ```
 
-### 5. Run the API
+### Neon PostgreSQL
 
-Development:
+1. Create a Neon project and database.
+2. Copy the PostgreSQL connection string and keep `sslmode=require`.
+3. Apply `database/schema.sql` using `psql` or the Neon SQL editor.
+
+PowerShell:
+
+```powershell
+$env:DATABASE_URL = 'postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require'
+& 'C:\Program Files\PostgreSQL\18\bin\psql.exe' $env:DATABASE_URL -v ON_ERROR_STOP=1 -f 'database/schema.sql'
+& 'C:\Program Files\PostgreSQL\18\bin\psql.exe' $env:DATABASE_URL -c '\dt'
+```
+
+Bash:
 
 ```bash
-npm run dev
+export DATABASE_URL='postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require'
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/schema.sql
+psql "$DATABASE_URL" -c '\dt'
 ```
 
-Build and production start:
-
-```bash
-npm run build
-npm start
-```
-
-The local API runs at:
-
-```text
-http://localhost:5000/api/v1
-```
-
-## Scripts
+## Build, Run, and Test Commands
 
 | Command | Description |
 |---|---|
@@ -196,18 +174,27 @@ http://localhost:5000/api/v1
 | `npm start` | Start the compiled API from `dist/server.js` |
 | `npm test` | Run the PostgreSQL-backed end-to-end API tests |
 
-## Testing
+Run locally:
 
-The integration test starts the Express app on an ephemeral port, exercises all 10 required endpoints, and verifies the important edge cases.
+```bash
+npm run dev
+```
+
+Build and run production output:
+
+```bash
+npm run build
+npm start
+```
+
+Run tests:
 
 ```bash
 npm run build
 npm test
 ```
 
-The tests create uniquely named users and events, then remove only those test records. Existing database records are not modified or deleted.
-
-Tests require a reachable PostgreSQL database through `DATABASE_URL` with the schema already applied.
+The local API runs at `http://localhost:5000/api/v1`.
 
 ## Authentication
 
@@ -235,34 +222,20 @@ JWT payload:
 
 Passwords are hashed with bcrypt and are never returned by the API.
 
-## API Base URL
-
-Local:
-
-```text
-http://localhost:5000/api/v1
-```
-
-Production:
-
-```text
-https://YOUR_RENDER_SERVICE.onrender.com/api/v1
-```
-
 ## API Endpoints
 
-| # | Method | Endpoint | Access |
-|---|---|---|---|
-| 1 | POST | `/api/v1/auth/signup` | Public |
-| 2 | POST | `/api/v1/auth/login` | Public |
-| 3 | POST | `/api/v1/events` | Organizer |
-| 4 | GET | `/api/v1/events` | Public |
-| 5 | GET | `/api/v1/events/:id` | Public |
-| 6 | PATCH | `/api/v1/events/:id` | Event owner |
-| 7 | DELETE | `/api/v1/events/:id` | Event owner |
-| 8 | POST | `/api/v1/bookings` | Authenticated user |
-| 9 | GET | `/api/v1/bookings` | Authenticated user |
-| 10 | PATCH | `/api/v1/bookings/:id/cancel` | Booking owner |
+| # | Method | Endpoint | Access | Authentication |
+|---|---|---|---|---|
+| 1 | POST | `/api/v1/auth/signup` | Public | Not required |
+| 2 | POST | `/api/v1/auth/login` | Public | Not required |
+| 3 | POST | `/api/v1/events` | Organizer | Required |
+| 4 | GET | `/api/v1/events` | Public | Not required |
+| 5 | GET | `/api/v1/events/:id` | Public | Not required |
+| 6 | PATCH | `/api/v1/events/:id` | Event owner (organizer) | Required |
+| 7 | DELETE | `/api/v1/events/:id` | Event owner (organizer) | Required |
+| 8 | POST | `/api/v1/bookings` | Authenticated user | Required |
+| 9 | GET | `/api/v1/bookings` | Authenticated user | Required |
+| 10 | PATCH | `/api/v1/bookings/:id/cancel` | Booking owner | Required |
 
 ### 1. Signup
 
@@ -270,7 +243,9 @@ https://YOUR_RENDER_SERVICE.onrender.com/api/v1
 POST /api/v1/auth/signup
 ```
 
-Request:
+**Authentication:** Not required.
+
+**Request body:**
 
 ```json
 {
@@ -283,7 +258,7 @@ Request:
 
 `role` is optional and defaults to `attendee`. Valid roles are `attendee` and `organizer`.
 
-Success — `201`:
+**Success — `201 Created`:**
 
 ```json
 {
@@ -300,9 +275,9 @@ Success — `201`:
 }
 ```
 
-Signup does not return a JWT. The user must log in.
+Signup does not return a JWT.
 
-Duplicate email — `409`:
+**Duplicate email — `409 Conflict`:**
 
 ```json
 {
@@ -317,7 +292,9 @@ Duplicate email — `409`:
 POST /api/v1/auth/login
 ```
 
-Request:
+**Authentication:** Not required.
+
+**Request body:**
 
 ```json
 {
@@ -326,7 +303,7 @@ Request:
 }
 ```
 
-Success — `200`:
+**Success — `200 OK`:**
 
 ```json
 {
@@ -344,7 +321,7 @@ Success — `200`:
 }
 ```
 
-Invalid credentials — `401`:
+**Invalid credentials — `401 Unauthorized`:**
 
 ```json
 {
@@ -359,9 +336,9 @@ Invalid credentials — `401`:
 POST /api/v1/events
 ```
 
-Access: organizer only.
+**Authentication:** Required. Organizer only.
 
-Request:
+**Request body:**
 
 ```json
 {
@@ -375,9 +352,9 @@ Request:
 }
 ```
 
-`organizer_id` is never accepted from the client. It is taken from the authenticated JWT.
+`organizer_id` is never accepted from the client; it is taken from the authenticated JWT.
 
-Success — `201`:
+**Success — `201 Created`:**
 
 ```json
 {
@@ -406,17 +383,17 @@ Success — `201`:
 GET /api/v1/events
 ```
 
-Access: public.
+**Authentication:** Not required.
 
-Search by title or description with a case-insensitive partial match:
+**Search (optional):**
 
 ```http
 GET /api/v1/events?search=TypeScript
 ```
 
-Without a search parameter, events are returned newest first.
+Search performs a case-insensitive partial match against `title` and `description`. Without a search parameter, events are returned newest first.
 
-Success — `200`:
+**Success — `200 OK`:**
 
 ```json
 {
@@ -432,9 +409,9 @@ Success — `200`:
 GET /api/v1/events/:id
 ```
 
-Access: public.
+**Authentication:** Not required.
 
-The response includes organizer information:
+**Success — `200 OK`:**
 
 ```json
 {
@@ -462,7 +439,7 @@ The response includes organizer information:
 }
 ```
 
-Invalid event ID — `400`:
+**Invalid event ID — `400 Bad Request`:**
 
 ```json
 {
@@ -471,7 +448,7 @@ Invalid event ID — `400`:
 }
 ```
 
-Missing event — `404`:
+**Missing event — `404 Not Found`:**
 
 ```json
 {
@@ -486,21 +463,9 @@ Missing event — `404`:
 PATCH /api/v1/events/:id
 ```
 
-Access: organizer who owns the event.
+**Authentication:** Required. Event owner (organizer) only.
 
-At least one field is required. Updatable fields:
-
-```text
-title
-description
-category
-date
-location
-total_seats
-price
-```
-
-Example request:
+**Request body:** At least one field is required.
 
 ```json
 {
@@ -509,11 +474,11 @@ Example request:
 }
 ```
 
-If 10 confirmed tickets exist and `total_seats` changes to 60, `available_seats` becomes `60 - 10 = 50`. If the new total is less than the confirmed tickets sold, the API returns `400`.
+Updatable fields: `title`, `description`, `category`, `date`, `location`, `total_seats`, `price`.
 
-Changing an event price does not change existing booking prices.
+If 10 confirmed tickets exist and `total_seats` changes to 60, `available_seats` becomes `60 - 10 = 50`. If the new total is less than confirmed tickets sold, the API returns `400`. Changing an event price does not change existing booking prices.
 
-Success — `200`:
+**Success — `200 OK`:**
 
 ```json
 {
@@ -536,7 +501,7 @@ Success — `200`:
 }
 ```
 
-Non-owner update — `403`:
+**Non-owner update — `403 Forbidden`:**
 
 ```json
 {
@@ -551,11 +516,11 @@ Non-owner update — `403`:
 DELETE /api/v1/events/:id
 ```
 
-Access: organizer who owns the event.
+**Authentication:** Required. Event owner (organizer) only.
 
 An event with confirmed bookings cannot be deleted.
 
-Success — `200`:
+**Success — `200 OK`:**
 
 ```json
 {
@@ -565,7 +530,7 @@ Success — `200`:
 }
 ```
 
-Event with confirmed bookings — `400`:
+**Event with confirmed bookings — `400 Bad Request`:**
 
 ```json
 {
@@ -580,9 +545,9 @@ Event with confirmed bookings — `400`:
 POST /api/v1/bookings
 ```
 
-Access: authenticated attendee or organizer.
+**Authentication:** Required. Authenticated attendee or organizer.
 
-Request:
+**Request body:**
 
 ```json
 {
@@ -591,7 +556,7 @@ Request:
 }
 ```
 
-Business rules:
+**Business rules:**
 
 1. The event must exist.
 2. The user cannot book tickets for their own event.
@@ -601,7 +566,7 @@ Business rules:
 6. Available seats are decreased inside the same database transaction.
 7. The booking is created with status `confirmed`.
 
-Success — `201`:
+**Success — `201 Created`:**
 
 ```json
 {
@@ -620,7 +585,7 @@ Success — `201`:
 }
 ```
 
-Insufficient seats — `400`:
+**Insufficient seats — `400 Bad Request`:**
 
 ```json
 {
@@ -629,7 +594,7 @@ Insufficient seats — `400`:
 }
 ```
 
-Booking own event — `403`:
+**Booking own event — `403 Forbidden`:**
 
 ```json
 {
@@ -644,11 +609,11 @@ Booking own event — `403`:
 GET /api/v1/bookings
 ```
 
-Access: authenticated user.
+**Authentication:** Required. Authenticated user.
 
 Only the authenticated user's bookings are returned, newest first.
 
-Success — `200`:
+**Success — `200 OK`:**
 
 ```json
 {
@@ -678,9 +643,9 @@ Success — `200`:
 PATCH /api/v1/bookings/:id/cancel
 ```
 
-Access: the authenticated user who owns the booking.
+**Authentication:** Required. Booking owner only.
 
-Business rules:
+**Business rules:**
 
 1. The booking must exist.
 2. The booking must belong to the authenticated user.
@@ -689,7 +654,7 @@ Business rules:
 5. Status changes to `cancelled`.
 6. Reserved seats are returned to the event inside the same transaction.
 
-Success — `200`:
+**Success — `200 OK`:**
 
 ```json
 {
@@ -708,7 +673,7 @@ Success — `200`:
 }
 ```
 
-Already cancelled — `409`:
+**Already cancelled — `409 Conflict`:**
 
 ```json
 {
@@ -717,9 +682,9 @@ Already cancelled — `409`:
 }
 ```
 
-## Error Responses
+## Error Response Format
 
-Validation errors use:
+Validation errors:
 
 ```json
 {
@@ -734,7 +699,7 @@ Validation errors use:
 }
 ```
 
-Business-rule errors use:
+Business-rule / authorization / not-found errors:
 
 ```json
 {
@@ -743,7 +708,7 @@ Business-rule errors use:
 }
 ```
 
-Unexpected server errors return:
+Unexpected server errors:
 
 ```json
 {
@@ -765,50 +730,113 @@ Unexpected server errors return:
 | `409` | Duplicate resource or conflicting state |
 | `500` | Internal server error |
 
-## Database Guarantees
+## Database Schema Overview
 
-The schema enforces:
+The schema is defined in `database/schema.sql` and creates three tables.
 
-- Unique user emails
-- Valid roles: `attendee`, `organizer`
-- Valid booking statuses: `confirmed`, `cancelled`
-- Positive total seats and tickets booked
-- Non-negative available seats and price
-- `available_seats <= total_seats`
-- Foreign keys for organizers, bookings, and attendees
-- Automatic `updated_at` timestamps
-- Confirmed bookings prevent event deletion
+### `users`
 
-The application additionally enforces ownership, role permissions, event start times, seat availability, and transactional inventory updates.
+| Column | Type / Rule |
+|---|---|
+| `id` | `SERIAL PRIMARY KEY` |
+| `name` | `VARCHAR(255) NOT NULL` |
+| `email` | `VARCHAR(255) NOT NULL UNIQUE` |
+| `password` | `TEXT NOT NULL` (bcrypt hash) |
+| `role` | `VARCHAR(20) NOT NULL DEFAULT 'attendee'`, CHECK `attendee/organizer` |
+| `created_at` | `TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP` |
+| `updated_at` | `TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP` |
 
-## Deployment to Render with Neon PostgreSQL
+### `events`
 
-### 1. Create the Neon database
+| Column | Type / Rule |
+|---|---|
+| `id` | `SERIAL PRIMARY KEY` |
+| `title` | `VARCHAR(255) NOT NULL` |
+| `description` | `TEXT NOT NULL` |
+| `category` | `VARCHAR(100) NOT NULL` |
+| `date` | `TIMESTAMPTZ NOT NULL` |
+| `location` | `VARCHAR(255) NOT NULL` |
+| `total_seats` | `INTEGER NOT NULL`, CHECK `> 0` |
+| `available_seats` | `INTEGER NOT NULL`, CHECK `>= 0` and `<= total_seats` |
+| `price` | `NUMERIC(10,2) NOT NULL`, CHECK `>= 0` |
+| `organizer_id` | `INTEGER NOT NULL`, FK to `users(id)` |
+| `created_at` / `updated_at` | `TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP` |
 
-1. Create a Neon project and database.
-2. Copy the PostgreSQL connection string.
-3. Keep `sslmode=require` in the connection URL.
-4. Apply the schema using the direct connection string.
+### `bookings`
 
-PowerShell:
+| Column | Type / Rule |
+|---|---|
+| `id` | `SERIAL PRIMARY KEY` |
+| `event_id` | `INTEGER NOT NULL`, FK to `events(id)` |
+| `attendee_id` | `INTEGER NOT NULL`, FK to `users(id)` |
+| `tickets_booked` | `INTEGER NOT NULL`, CHECK `> 0` |
+| `total_price` | `NUMERIC(10,2) NOT NULL` |
+| `status` | `VARCHAR(20) NOT NULL DEFAULT 'confirmed'`, CHECK `confirmed/cancelled` |
+| `created_at` / `updated_at` | `TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP` |
 
-```powershell
-$env:DATABASE_URL = 'postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require'
-& 'C:\Program Files\PostgreSQL\18\bin\psql.exe' $env:DATABASE_URL -v ON_ERROR_STOP=1 -f 'database/schema.sql'
-& 'C:\Program Files\PostgreSQL\18\bin\psql.exe' $env:DATABASE_URL -c '\dt'
+### Indexes and Triggers
+
+- Indexes: `events.organizer_id`, `events.date`, `bookings.event_id`, `bookings.attendee_id`, `bookings.status`
+- `updated_at` triggers on `users`, `events`, and `bookings`
+- `prevent_event_delete_with_confirmed_bookings` trigger blocks deleting events that still have confirmed bookings
+
+## Project Structure
+
+```text
+B8A2/
+├── database/
+│   └── schema.sql
+├── src/
+│   ├── app.ts
+│   ├── server.ts
+│   ├── config/
+│   │   ├── db.ts
+│   │   └── env.ts
+│   ├── middleware/
+│   │   ├── auth.middleware.ts
+│   │   ├── authorize.middleware.ts
+│   │   ├── error.middleware.ts
+│   │   └── validate.middleware.ts
+│   ├── modules/
+│   │   ├── auth/
+│   │   │   ├── auth.controller.ts
+│   │   │   ├── auth.route.ts
+│   │   │   ├── auth.service.ts
+│   │   │   └── auth.validation.ts
+│   │   ├── event/
+│   │   │   ├── event.controller.ts
+│   │   │   ├── event.route.ts
+│   │   │   ├── event.service.ts
+│   │   │   └── event.validation.ts
+│   │   └── booking/
+│   │       ├── booking.controller.ts
+│   │       ├── booking.route.ts
+│   │       ├── booking.service.ts
+│   │       └── booking.validation.ts
+│   ├── types/
+│   │   └── express.d.ts
+│   └── utils/
+│       ├── AppError.ts
+│       └── response.ts
+├── tests/
+│   └── api.test.ts
+├── .env.example
+├── .gitignore
+├── package.json
+├── render.yaml
+├── tsconfig.json
+└── README.md
 ```
 
-Bash:
+## Deployment Instructions (Render + Neon)
 
-```bash
-export DATABASE_URL='postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require'
-psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/schema.sql
-psql "$DATABASE_URL" -c '\dt'
-```
+### 1. Prepare Neon PostgreSQL
 
-Alternatively, paste the contents of `database/schema.sql` into the Neon SQL editor and run it.
+- Create a Neon project/database.
+- Copy the connection string with `sslmode=require`.
+- Run `database/schema.sql` against the Neon database.
 
-### 2. Push the repository to GitHub
+### 2. Push code to GitHub
 
 ```bash
 git status
@@ -817,24 +845,22 @@ git commit -m "Complete EventHive Assignment 2"
 git push origin main
 ```
 
-Confirm secrets are not staged:
+Confirm `.env` is not staged:
 
 ```bash
 git check-ignore .env
-git status --short
 ```
 
-### 3. Create the Render service
+### 3. Deploy on Render
 
-The included `render.yaml` can create the service as a Render Blueprint.
+This repository includes `render.yaml` for Render Blueprint deployment.
 
-1. In Render, choose **New → Blueprint**.
-2. Connect the GitHub repository.
-3. Apply the blueprint.
-4. Set `DATABASE_URL` to the Neon connection string when prompted.
-5. Deploy.
+1. In Render, select **New → Blueprint**.
+2. Connect the GitHub repository `https://github.com/Mushfiq-Azam/B8A2`.
+3. Set `DATABASE_URL` to your Neon connection string.
+4. Deploy.
 
-Manual web service settings, if not using the blueprint:
+Manual Render web service settings:
 
 ```text
 Runtime: Node
@@ -851,32 +877,18 @@ JWT_SECRET=<long-random-secret>
 JWT_EXPIRES_IN=7d
 ```
 
-Do not set a fixed `PORT` on Render. Render injects `PORT` automatically.
+Do not set a fixed `PORT` on Render; Render provides it automatically.
 
-### 4. Verify the deployment
+### 4. Verify deployment
 
 ```bash
-curl -i https://YOUR_RENDER_SERVICE.onrender.com/api/v1/events
+curl -i https://eventhive-api-4bvo.onrender.com/api/v1/events
 ```
 
 PowerShell:
 
 ```powershell
-Invoke-RestMethod -Uri 'https://YOUR_RENDER_SERVICE.onrender.com/api/v1/events'
-```
-
-Smoke-test signup and login:
-
-```bash
-curl -X POST https://YOUR_RENDER_SERVICE.onrender.com/api/v1/auth/signup \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Deploy Test","email":"deploy-test@example.com","password":"Password123","role":"organizer"}'
-```
-
-```bash
-curl -X POST https://YOUR_RENDER_SERVICE.onrender.com/api/v1/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"deploy-test@example.com","password":"Password123"}'
+Invoke-RestMethod -Uri 'https://eventhive-api-4bvo.onrender.com/api/v1/events'
 ```
 
 ## Security Notes
@@ -889,11 +901,18 @@ curl -X POST https://YOUR_RENDER_SERVICE.onrender.com/api/v1/auth/login \
 - Duplicate emails and invalid booking states return `409`.
 - Passwords and password hashes are never included in responses.
 
+## Interview Video
+
+**Interview Video:**  
+`[PLACEHOLDER — Interview video link will be added before final submission]`
+
+This video will contain answers to two technical questions from the assignment's specified question list. I will replace this placeholder with my actual public video link before final submission.
+
 ## Submission
 
-- GitHub repository: `https://github.com/Mushfiq-Azam/B8A2`
-- Live API: add the Render URL after deployment
-- Interview video: add the submission video URL
+- **GitHub Repository:** https://github.com/Mushfiq-Azam/B8A2
+- **Live Backend URL:** https://eventhive-api-4bvo.onrender.com
+- **Interview Video:** `[PLACEHOLDER — Interview video link will be added before final submission]`
 
 ## License
 
