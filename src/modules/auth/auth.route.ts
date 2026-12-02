@@ -1,7 +1,10 @@
 import { Router } from "express";
 
-/**
- * Auth routes are intentionally empty in Phase 1.
- * Endpoints will be added in a later phase.
- */
+import { validateBody } from "../../middleware/validate.middleware.js";
+import { login, signup } from "./auth.controller.js";
+import { loginSchema, registerSchema } from "./auth.validation.js";
+
 export const authRouter = Router();
+
+authRouter.post("/signup", validateBody(registerSchema), signup);
+authRouter.post("/login", validateBody(loginSchema), login);
