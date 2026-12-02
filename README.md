@@ -230,6 +230,42 @@ Passwords are hashed with bcrypt and are never returned by the API.
 
 ## API Endpoints
 
+### API Base Route
+
+```http
+GET /api/v1
+```
+
+**Access:** Public
+
+Returns the API welcome response and a reference list of the available endpoints:
+
+```json
+{
+  "success": true,
+  "message": "Welcome to EventHive API",
+  "data": {
+    "name": "EventHive API",
+    "version": "1.0.0",
+    "status": "running",
+    "endpoints": {
+      "signup": "POST /api/v1/auth/signup",
+      "login": "POST /api/v1/auth/login",
+      "create_event": "POST /api/v1/events",
+      "list_events": "GET /api/v1/events",
+      "get_event": "GET /api/v1/events/:id",
+      "update_event": "PATCH /api/v1/events/:id",
+      "delete_event": "DELETE /api/v1/events/:id",
+      "create_booking": "POST /api/v1/bookings",
+      "list_bookings": "GET /api/v1/bookings",
+      "cancel_booking": "PATCH /api/v1/bookings/:id/cancel"
+    }
+  }
+}
+```
+
+This informational route does not replace or alter the 10 required assignment endpoints below.
+
 | # | Method | Endpoint | Access | Authentication |
 |---|---|---|---|---|
 | 1 | POST | `/api/v1/auth/signup` | Public | Not required |

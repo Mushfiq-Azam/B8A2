@@ -108,6 +108,33 @@ after(async () => {
   }
 });
 
+test("GET /api/v1 returns the welcome response", async () => {
+  const response = await request("GET", "/api/v1");
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(response.body, {
+    success: true,
+    message: "Welcome to EventHive API",
+    data: {
+      name: "EventHive API",
+      version: "1.0.0",
+      status: "running",
+      endpoints: {
+        signup: "POST /api/v1/auth/signup",
+        login: "POST /api/v1/auth/login",
+        create_event: "POST /api/v1/events",
+        list_events: "GET /api/v1/events",
+        get_event: "GET /api/v1/events/:id",
+        update_event: "PATCH /api/v1/events/:id",
+        delete_event: "DELETE /api/v1/events/:id",
+        create_booking: "POST /api/v1/bookings",
+        list_bookings: "GET /api/v1/bookings",
+        cancel_booking: "PATCH /api/v1/bookings/:id/cancel",
+      },
+    },
+  });
+});
+
 test("EventHive API end-to-end", async () => {
   const suffix = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const organizerEmail = `organizer-${suffix}@eventhive.test`;
