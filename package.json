@@ -1,19 +1,29 @@
 {
   "name": "b8a2",
   "version": "1.0.0",
-  "description": "��#\u0000 \u0000B\u00008\u0000A\u00002\u0000\r\u0000 \u0000",
-  "main": "index.js",
+  "description": "EventHive API - Event and ticket booking platform built with Express, TypeScript, and PostgreSQL.",
+  "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/api.test.ts"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Mushfiq-Azam/B8A2.git"
   },
-  "keywords": [],
+  "keywords": [
+    "eventhive",
+    "express",
+    "typescript",
+    "postgresql",
+    "jwt"
+  ],
   "author": "",
   "license": "ISC",
   "bugs": {
