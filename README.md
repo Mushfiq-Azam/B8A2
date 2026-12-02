@@ -172,7 +172,9 @@ psql "$DATABASE_URL" -c '\dt'
 | `npm run build` | Compile TypeScript into `dist/` |
 | `npm run typecheck` | Type-check without emitting files |
 | `npm start` | Start the compiled API from `dist/server.js` |
-| `npm test` | Run the PostgreSQL-backed end-to-end API tests |
+| `npm test` | Run the API and database schema tests |
+| `npm run test:api` | Run the end-to-end API tests only |
+| `npm run test:schema` | Run the database schema audit test only |
 
 Run locally:
 
@@ -193,6 +195,8 @@ Run tests:
 npm run build
 npm test
 ```
+
+The API integration test starts the Express app on an ephemeral port, exercises all 10 required endpoints, and verifies the important edge cases. The schema test verifies the required tables, constraints, indexes, and triggers. The API tests remove only the uniquely named records they create.
 
 The local API runs at `http://localhost:5000/api/v1`.
 

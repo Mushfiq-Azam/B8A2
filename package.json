@@ -8,7 +8,9 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/api.test.ts"
+    "test": "tsx --test tests/api.test.ts tests/schema.test.ts",
+    "test:api": "tsx --test tests/api.test.ts",
+    "test:schema": "tsx --test tests/schema.test.ts"
   },
   "engines": {
     "node": ">=20"
