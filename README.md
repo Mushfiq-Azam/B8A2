@@ -826,6 +826,9 @@ The schema is defined in `database/schema.sql` and creates three tables.
 
 ```text
 B8A2/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── database/
 │   └── schema.sql
 ├── src/
@@ -861,13 +864,15 @@ B8A2/
 │       ├── AppError.ts
 │       └── response.ts
 ├── tests/
-│   └── api.test.ts
+│   ├── api.test.ts
+│   └── schema.test.ts
 ├── .env.example
 ├── .gitignore
 ├── package.json
+├── package-lock.json
+├── README.md
 ├── render.yaml
-├── tsconfig.json
-└── README.md
+└── tsconfig.json
 ```
 
 ## Deployment Instructions (Render + Neon)
@@ -945,18 +950,15 @@ Invoke-RestMethod -Uri 'https://eventhive-api-4bvo.onrender.com/api/v1/events'
 
 ## Interview Video
 
-**Interview Video:**  
-`[PLACEHOLDER — Interview video link will be added before final submission]`
+**Interview Video:** [Watch Interview Video](https://drive.google.com/drive/folders/16YHQBNf0PNYFmgQCQjawoTEB6oPNYkIX?usp=sharing)
 
-This video will contain answers to two technical questions from the assignment's specified question list. The public interview video link must be added before final submission by replacing the placeholder above.
+The interview video answers two technical questions from the assignment's specified question list.
 
 ## Submission
 
 - **GitHub Repository:** https://github.com/Mushfiq-Azam/B8A2
 - **Live Backend URL:** https://eventhive-api-4bvo.onrender.com/api/v1
-- **Interview Video:** `[PLACEHOLDER — Interview video link will be added before final submission]`
-
-The public interview video link must be added before final submission. Replace the placeholder in this section and the Interview Video section with the actual public video URL.
+- **Interview Video:** [Watch Interview Video](https://drive.google.com/drive/folders/16YHQBNf0PNYFmgQCQjawoTEB6oPNYkIX?usp=sharing)
 
 ## License
 
