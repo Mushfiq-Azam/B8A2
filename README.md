@@ -198,6 +198,8 @@ npm test
 
 The API integration test starts the Express app on an ephemeral port, exercises all 10 required endpoints, and verifies the important edge cases. The schema test verifies the required tables, constraints, indexes, and triggers. The API tests remove only the uniquely named records they create.
 
+GitHub Actions workflow `.github/workflows/ci.yml` applies the schema to a PostgreSQL service, builds the project, and runs all tests on every push and pull request.
+
 The local API runs at `http://localhost:5000/api/v1`.
 
 ## Authentication
