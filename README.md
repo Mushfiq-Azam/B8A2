@@ -6,7 +6,7 @@ The API is built with **Node.js, TypeScript, Express 5, PostgreSQL, native `pg`,
 
 ## Live Deployment
 
-- **Live Backend URL:** https://eventhive-api-4bvo.onrender.com
+- **Live Backend URL:** https://eventhive-api-4bvo.onrender.com/api/v1
 - **Live API Base URL:** https://eventhive-api-4bvo.onrender.com/api/v1
 - **GitHub Repository:** https://github.com/Mushfiq-Azam/B8A2
 
@@ -948,13 +948,15 @@ Invoke-RestMethod -Uri 'https://eventhive-api-4bvo.onrender.com/api/v1/events'
 **Interview Video:**  
 `[PLACEHOLDER — Interview video link will be added before final submission]`
 
-This video will contain answers to two technical questions from the assignment's specified question list. I will replace this placeholder with my actual public video link before final submission.
+This video will contain answers to two technical questions from the assignment's specified question list. The public interview video link must be added before final submission by replacing the placeholder above.
 
 ## Submission
 
 - **GitHub Repository:** https://github.com/Mushfiq-Azam/B8A2
-- **Live Backend URL:** https://eventhive-api-4bvo.onrender.com
+- **Live Backend URL:** https://eventhive-api-4bvo.onrender.com/api/v1
 - **Interview Video:** `[PLACEHOLDER — Interview video link will be added before final submission]`
+
+The public interview video link must be added before final submission. Replace the placeholder in this section and the Interview Video section with the actual public video URL.
 
 ## License
 
